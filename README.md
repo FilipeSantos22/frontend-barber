@@ -1,36 +1,183 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 💈 AppBarbearia - Frontend
 
-## Getting Started
+Um sistema moderno de agendamento para barbearias desenvolvido com **Next.js 14**, **TypeScript** e **Tailwind CSS**.
 
-First, run the development server:
+## 🚀 Sobre o Projeto
 
+O **AppBarbearia Frontend** é a interface web do sistema de gerenciamento de agendamentos para barbearias. Permite que clientes façam agendamentos online e oferece funcionalidades administrativas para gerenciar serviços, barbeiros e agendamentos.
+
+### ✨ Funcionalidades
+
+- 🔐 **Autenticação** com NextAuth.js (Google OAuth)
+- 📅 **Agendamento de serviços** com seleção de data, horário e barbeiro
+- 👥 **Gerenciamento de barbeiros** (Admin)
+- ⚙️ **Gerenciamento de serviços** (Admin)
+- 📱 **Interface responsiva** e moderna
+- ⏰ **Sistema de horários** flexível (30 em 30 minutos)
+- 🕐 **Serviços com duração personalizada** (30, 60, 90 minutos, etc.)
+- 📞 **Máscara para telefone** brasileiro
+- 💰 **Formatação de preços** em Real (R$)
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Next.js 14** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **NextAuth.js** (Autenticação)
+- **Radix UI** (Componentes)
+- **React Hook Form**
+- **Date-fns** (Manipulação de datas)
+- **Lucide React** (Ícones)
+
+## 🏗️ Arquitetura
+
+O frontend se conecta com o **backend-barber** (API REST) para:
+
+- Gerenciar usuários e autenticação
+- CRUD de barbearias, serviços e barbeiros
+- Sistema completo de agendamentos
+- Controle de disponibilidade de horários
+
+### 📂 Estrutura do Projeto
+
+```
+src/
+├── app/
+│   ├── _actions/          # Server Actions
+│   ├── _components/       # Componentes reutilizáveis
+│   ├── _lib/             # Configurações e utilitários
+│   ├── _utils/           # Funções auxiliares
+│   ├── agendamentos/     # Página de agendamentos
+│   ├── barbearias/       # Páginas das barbearias
+│   └── globals.css       # Estilos globais
+├── services/             # Chamadas para API
+└── ...
+```
+
+## 🚀 Como Executar
+
+### Pré-requisitos
+
+- Node.js 18+ 
+- npm/yarn/pnpm
+- Backend rodando (backend-barber)
+
+### Instalação
+
+1. **Clone o repositório**
+```bash
+git clone https://github.com/FilipeSantos22/frontend-barber.git
+cd app_barber/frontend-barber
+```
+
+2. **Instale as dependências**
+```bash
+npm install
+# ou
+yarn install
+# ou
+pnpm install
+# ou
+bun install
+```
+
+3. **Configure as variáveis de ambiente**
+```bash
+cp .env.example .env.local
+```
+
+Edite o `.env.local` com suas configurações:
+```env
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=seu-secret-aqui
+GOOGLE_CLIENT_ID=seu-google-client-id
+GOOGLE_CLIENT_SECRET=seu-google-client-secret
+NEXT_PUBLIC_API_URL=http://localhost:3001
+```
+
+4. **Execute o projeto**
 ```bash
 npm run dev
-# or
+# ou
 yarn dev
-# or
+# ou
 pnpm dev
-# or
+# ou
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. **Acesse no navegador**
+```
+http://localhost:3000
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔗 Backend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Este frontend funciona em conjunto com o **backend-barber**:
+- **Repositório**: [backend-barber](https://github.com/FilipeSantos22/backend-barber)
+- **Tecnologias**: Node.js, Express, PostgreSQL, Knex.js
+- **Porta padrão**: 3001
 
-## Learn More
+## 📱 Funcionalidades Principais
 
-To learn more about Next.js, take a look at the following resources:
+### Para Clientes
+- ✅ Login com Google
+- ✅ Buscar barbearias próximas
+- ✅ Agendar serviços
+- ✅ Escolher barbeiro e horário
+- ✅ Visualizar histórico de agendamentos
+- ✅ Cancelar agendamentos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Para Administradores
+- ✅ Cadastrar novos barbeiros
+- ✅ Gerenciar serviços e preços
+- ✅ Definir duração dos serviços
+- ✅ Controlar agendamentos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🎨 Interface
 
-## Deploy on Vercel
+O sistema possui um design moderno e responsivo:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Dark Mode** por padrão
+- **Componentes reutilizáveis** com Radix UI
+- **Animações suaves** e feedback visual
+- **Máscaras de input** para telefone e preço
+- **Calendário interativo** para seleção de datas
+- **Seleção visual** de horários disponíveis
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📚 Learn More
+
+Para saber mais sobre Next.js, consulte os seguintes recursos:
+
+- [Next.js Documentation](https://nextjs.org/docs) - aprenda sobre recursos e API do Next.js
+- [Learn Next.js](https://nextjs.org/learn) - tutorial interativo do Next.js
+- [Next.js GitHub repository](https://github.com/vercel/next.js) - feedback e contribuições são bem-vindos!
+
+## 🚀 Deploy
+
+A maneira mais fácil de fazer deploy da sua aplicação Next.js é usar a [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme).
+
+Consulte a [documentação de deployment do Next.js](https://nextjs.org/docs/app/building-your-application/deploying) para mais detalhes.
+
+## 🤝 Contribuindo
+
+1. Faça um fork do projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
+3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
+4. Push para a branch (`git push origin feature/AmazingFeature`)
+5. Abra um Pull Request
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+## 👨‍💻 Autor
+
+Desenvolvido com ❤️ por **[Seu Nome]**
+
+- GitHub: [@seu-usuario](https://github.com/FilipeSantos22)
+- LinkedIn: [Seu LinkedIn](https://www.linkedin.com/in/filipe-gomes22/)
+
+---
+
+⭐ Se este projeto te ajudou, deixe uma estrela!
